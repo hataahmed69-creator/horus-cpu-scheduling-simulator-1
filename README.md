@@ -3,6 +3,8 @@
 A local Streamlit + Plotly dashboard that simulates CPU scheduling, compares algorithms by Waiting Time (WT)
 and Turnaround Time (TAT), and shows how each algorithm executes with Gantt charts.
 
+**Public website:** [Open the GitHub Pages simulator](https://hataahmed69-creator.github.io/horus-cpu-scheduling-simulator-1/). Its standalone source files are in `site/` (`index.html`, `styles.css`, `app.js`, and the Horus logo). Open `site/` in VS Code and use the Live Server extension, or run `python -m http.server 8000 --directory site` and visit `http://localhost:8000`.
+
 ## Install and run
 ```bash
 pip install -r requirements.txt

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="محاكي جدولة المعالج من جامعة حورس. جرّب FCFS وSJF وSRTF والأولوية وRound Robin واحسب WT وTAT.">
+  <title>محاكي جدولة المعالج | جامعة حورس</title>
+  <link rel="icon" href="./assets/horus_university_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="محاكي حورس - الرئيسية">
+      <img src="./assets/horus_university_logo.png" alt="شعار جامعة حورس">
+      <span><strong>Horus OS Lab</strong><small>محاكي جدولة المعالج</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <button class="nav-link active" data-page="home">الرئيسية</button>
+      <button class="nav-link" data-page="simulator">المحاكي</button>
+      <button class="nav-link" data-page="compare">مقارنة الخوارزميات</button>
+      <button class="nav-link" data-page="guide">دليل سريع</button>
+    </nav>
+    <span class="live-badge"><i></i> يعمل على GitHub Pages</span>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">مختبر أنظمة التشغيل · جامعة حورس</span>
+          <h1>افهم جدولة المعالج،<br><em>خطوة بخطوة.</em></h1>
+          <p>أدخل العمليات، اختر الخوارزمية، وشاهد مخطط Gantt وحسابات الانتظار والدوران لكل عملية — مباشرة من المتصفح.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-go="simulator">ابدأ المحاكاة <span aria-hidden="true">←</span></button>
+            <button class="btn secondary" data-go="guide">راجع المعادلات</button>
+          </div>
+          <div class="hero-note"><span class="spark">✦</span> كل الحسابات تتم محلياً في متصفحك</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="cpu-card"><span class="cpu-icon">CPU</span><span class="cpu-caption">جدولة ذكية</span>
+            <div class="mini-gantt"><i class="m1">P1</i><i class="m2">P2</i><i class="m3">P3</i><i class="m4">P1</i></div>
+            <div class="mini-times"><span>0</span><span>4</span><span>7</span><span>9</span><span>12</span></div>
+          </div>
+          <span class="float-tag tag-wt">WT <b>4.25</b></span><span class="float-tag tag-tat">TAT <b>9.50</b></span>
+          <span class="decor decor-a">01</span><span class="decor decor-b">∑</span>
+        </div>
+      </div>
+      <div class="section-head"><span class="eyebrow">كل ما تحتاجه للتجربة</span><h2>من جدول العمليات إلى النتيجة</h2><p>واجهة واحدة تجمع الإدخال، التنفيذ، والتحليل في تجربة واضحة.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon violet">◫</span><h3>٦ خوارزميات</h3><p>FCFS وSJF وSRTF والأولوية بنوعيها وRound Robin.</p></article>
+        <article class="feature-card"><span class="feature-icon mint">⌁</span><h3>مخطط Gantt</h3><p>تابع ترتيب تنفيذ العمليات وأوقات البداية والنهاية.</p></article>
+        <article class="feature-card"><span class="feature-icon gold">∑</span><h3>حسابات دقيقة</h3><p>احسب CT وTAT وWT وRT ومتوسطات الأداء.</p></article>
+        <article class="feature-card"><span class="feature-icon rose">⇄</span><h3>مقارنة فورية</h3><p>قارن متوسطات الانتظار والدوران بين الخوارزميات.</p></article>
+      </div>
+      <footer class="footer"><span>Horus OS Lab · مشروع أنظمة التشغيل</span><span>واجهة تعليمية من جامعة حورس</span></footer>
+    </section>
+
+    <section class="page" id="page-simulator">
+      <div class="section-head page-head"><span class="eyebrow">المحاكي</span><h1>جهّز العمليات وشغّل الخوارزمية</h1><p>أدخل Arrival Time وBurst Time. أضف Priority عند تشغيل خوارزمية الأولوية.</p></div>
+      <div class="workspace-grid">
+        <section class="panel input-panel">
+          <div class="panel-title"><div><span class="step-no">01</span><h2>بيانات العمليات</h2></div><span class="subtle">حتى 16 عملية</span></div>
+          <div class="control-row">
+            <label class="field grow"><span>مجموعة أمثلة</span><select id="preset-select">
+              <option value="custom">إدخال يدوي</option><option value="A">FCFS وSJF · مثال المحاضرة</option><option value="B" selected>SRTF · وصول متنوع</option><option value="C">Priority · مثال المحاضرة</option><option value="D1">Priority · تدريب 1</option><option value="D2">Priority · تدريب 2</option><option value="E">Round Robin · مثال المحاضرة</option>
+            </select></label>
+            <button id="reset-btn" class="icon-btn" title="استعادة المثال" aria-label="استعادة المثال">↺</button>
+          </div>
+          <div class="table-scroll"><table class="process-table"><thead><tr><th>العملية</th><th>AT</th><th>BT</th><th class="priority-col">Priority</th><th></th></tr></thead><tbody id="process-rows"></tbody></table></div>
+          <div class="table-actions"><button id="add-process" class="text-btn">＋ إضافة عملية</button><span class="table-hint">الأولوية الأصغر تعني أهمية أعلى</span></div>
+          <div class="divider"></div>
+          <div class="panel-title compact"><div><span class="step-no">02</span><h2>إعدادات التنفيذ</h2></div></div>
+          <div class="control-row algorithm-controls">
+            <label class="field grow"><span>الخوارزمية</span><select id="algorithm">
+              <option value="FCFS">FCFS · First Come First Served</option><option value="SJF">SJF · Non-preemptive</option><option value="SRTF">SRTF · Preemptive SJF</option><option value="PRIO_NP">Priority · Non-preemptive</option><option value="PRIO_P">Priority · Preemptive</option><option value="RR">Round Robin</option>
+            </select></label>
+            <label class="field quantum-field hidden" id="quantum-wrap"><span>Quantum</span><input id="quantum" type="number" min="1" step="1" value="4"></label>
+          </div>
+          <p class="helper" id="algo-hint">ينفذ العمليات حسب وقت الوصول، من دون مقاطعة العملية الحالية.</p>
+          <button id="run-btn" class="btn primary run-btn">شغّل المحاكاة <span>←</span></button>
+          <div class="error-box hidden" id="error-box" role="alert"></div>
+        </section>
+
+        <section class="results-column">
+          <div class="metric-grid" id="metric-grid">
+            <article class="metric-card"><span>متوسط وقت الانتظار <b>Average WT</b></span><strong id="avg-wt">—</strong><small>وحدات زمنية</small></article>
+            <article class="metric-card accent-card"><span>متوسط وقت الدوران <b>Average TAT</b></span><strong id="avg-tat">—</strong><small>وحدات زمنية</small></article>
+          </div>
+          <section class="panel gantt-panel">
+            <div class="panel-title"><div><span class="step-no">03</span><h2>مخطط Gantt</h2></div><span class="subtle" id="gantt-caption">شغّل المحاكاة لعرض الجدول الزمني</span></div>
+            <div class="empty-gantt" id="gantt-empty"><span>▥</span><p>سيظهر ترتيب التنفيذ هنا</p></div>
+            <div id="gantt-wrap" class="gantt-wrap hidden"></div>
+          </section>
+          <section class="panel metrics-panel">
+            <div class="panel-title"><div><span class="step-no">04</span><h2>نتائج كل عملية</h2></div><button id="download-csv" class="text-btn" disabled>↓ تنزيل CSV</button></div>
+            <div class="table-scroll result-scroll"><table class="result-table"><thead><tr><th>PID</th><th>AT</th><th>BT</th><th>Priority</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr></thead><tbody id="result-rows"><tr><td colspan="8" class="empty-row">ستظهر تفاصيل العمليات بعد التشغيل.</td></tr></tbody><tfoot id="result-foot"></tfoot></table></div>
+            <p class="formula-note">TAT = CT − AT <i>•</i> WT = TAT − BT <i>•</i> RT = أول بدء − AT</p>
+          </section>
+        </section>
+      </div>
+      <footer class="footer"><span>محاكي جدولة المعالج</span><span>النتائج محسوبة من جدول التنفيذ المعروض</span></footer>
+    </section>
+
+    <section class="page" id="page-compare">
+      <div class="section-head page-head"><span class="eyebrow">مقارنة الأداء</span><h1>أي خوارزمية تنتظر أقل؟</h1><p>قارن نتائج الخوارزميات على مجموعة العمليات الحالية.</p></div>
+      <div class="compare-toolbar panel"><div><strong>نفس العمليات، نتائج مختلفة</strong><small>يتم استخدام البيانات الموجودة في صفحة المحاكي.</small></div><button class="btn primary" data-go="simulator">تعديل العمليات <span>←</span></button></div>
+      <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">↔</span><h2>ملخص المقارنة</h2></div><button id="compare-btn" class="text-btn">⟳ تحديث المقارنة</button></div>
+        <div class="table-scroll"><table class="compare-table"><thead><tr><th>الخوارزمية</th><th>متوسط WT</th><th>متوسط TAT</th><th>Utilization</th><th>Throughput</th></tr></thead><tbody id="compare-rows"><tr><td colspan="5" class="empty-row">اضغط «تحديث المقارنة» لعرض النتائج.</td></tr></tbody></table></div>
+      </div>
+      <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">▤</span><h2>مقارنة متوسط WT</h2></div><span class="subtle">الأقصر أفضل</span></div><div id="compare-bars" class="compare-bars"><p class="empty-row">ستظهر مقارنة مرئية بعد التحديث.</p></div></div>
+      <footer class="footer"><span>كل خوارزمية تعمل على نسخة من البيانات نفسها</span><span>Priority الافتراضية: 0 إذا لم تُدخل قيمة</span></footer>
+    </section>
+
+    <section class="page" id="page-guide">
+      <div class="section-head page-head"><span class="eyebrow">دليل سريع</span><h1>المعادلات التي تحتاجها</h1><p>كل قيمة في النتائج مرتبطة مباشرة بمخطط التنفيذ.</p></div>
+      <div class="formula-grid">
+        <article class="formula-card"><span class="formula-symbol">CT</span><h2>Completion Time</h2><p>وقت انتهاء العملية. نأخذ نهاية آخر جزء نفذته العملية في مخطط Gantt.</p><code>CT = وقت نهاية آخر جزء</code></article>
+        <article class="formula-card"><span class="formula-symbol">TAT</span><h2>Turnaround Time</h2><p>إجمالي الوقت من لحظة وصول العملية حتى اكتمالها.</p><code>TAT = CT − AT</code></article>
+        <article class="formula-card"><span class="formula-symbol">WT</span><h2>Waiting Time</h2><p>الوقت الذي انتظرته العملية في قائمة الجاهزين، مع استبعاد وقت التنفيذ.</p><code>WT = TAT − BT</code></article>
+        <article class="formula-card"><span class="formula-symbol">RT</span><h2>Response Time</h2><p>الوقت من وصول العملية حتى أول مرة تحصل فيها على المعالج.</p><code>RT = أول بدء − AT</code></article>
+      </div>
+      <div class="panel algo-guide"><div class="panel-title"><div><span class="step-no">i</span><h2>كيف تختار الخوارزمية؟</h2></div></div>
+        <div class="algo-list"><div><b>FCFS</b><span>حسب ترتيب الوصول، غير مقتطعة.</span></div><div><b>SJF</b><span>أقصر Burst Time بين العمليات الجاهزة، غير مقتطعة.</span></div><div><b>SRTF</b><span>أقصر وقت متبقٍ؛ يمكن للعملية الجديدة مقاطعة الحالية.</span></div><div><b>Priority</b><span>الأولوية الأقل رقمًا تُنفذ أولاً؛ بنسختين مقتطعة وغير مقتطعة.</span></div><div><b>Round Robin</b><span>كل عملية تحصل على شريحة زمنية Quantum ثم تعود لطابور الانتظار.</span></div></div>
+      </div>
+      <div class="note-box"><span>✦</span><p><strong>متوسطات الأداء:</strong> متوسط WT = مجموع أوقات الانتظار ÷ عدد العمليات، ومتوسط TAT = مجموع أوقات الدوران ÷ عدد العمليات.</p></div>
+      <footer class="footer"><span>مختبر حورس لأنظمة التشغيل</span><span>التعادل يكسر حسب وقت الوصول ثم ترتيب الإدخال</span></footer>
+    </section>
+  </main>
+</body>
+</html>
