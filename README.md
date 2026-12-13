@@ -89,8 +89,43 @@ Calculated from the lecture's per-process values (not printed as lecture results
 | Add/edit/remove processes, validation, CSV | Simulation tab | Implemented, **not yet viewed in a browser** |
 | Real HUE logo | `scripts/fetch_logo.py`, `assets/` | Download script provided; file not bundled |
 
+## Scheduling rules and tie-breaking (reviewed)
+- **FCFS:** arrival time, then input order.
+- **SJF/SJN (non-preemptive):** shortest burst among arrived processes; ties by arrival time, then input order.
+- **SRTF (= preemptive SJF):** shortest remaining time; the running process is replaced only by a process with a
+  *strictly* smaller remaining time, so a tie keeps the current process. Equal candidates: arrival time, then input order.
+- **Priority:** smaller number = higher priority; same tie rules. Preemptive: only a *strictly* higher priority preempts.
+- **Round Robin:** FIFO queue, integer quantum >= 1; processes that arrive up to the end of a slice enter the queue
+  *before* the unfinished process is put back. Slice boundaries are kept in the Gantt chart.
+- **Metrics** come from the final timeline only: CT = end of the last piece, TAT = CT - AT, WT = TAT - BT,
+  Response = first start - AT. Averages are exact fractions (sum / n); the screen rounds to 2 decimals and also shows
+  the exact fraction (for example 17/3 = 5.67). A built-in check rejects any timeline with gaps, overlaps, early starts
+  or wrong burst totals.
+- **Rejected input:** burst <= 0 or non-integer, arrival < 0 or non-integer, duplicate/empty Process ID, the reserved ID
+  `Idle`, non-integer priority, Priority algorithm without priorities, quantum that is not a whole number >= 1.
+
+## Comparison charts
+Two separate bar charts compare **Average WT** and **Average TAT** for every algorithm the data allows
+(FCFS, SJF/SJN, SRTF, Priority NP/P when every process has a priority, Round Robin with its quantum in the name,
+for example `Round Robin (q=4)`). All algorithms run on the same processes, and the values are the averages returned by the
+simulator (`avg = sum of per-process values / number of processes`); nothing is typed into the charts. The lowest bar is green.
+- **Streamlit:** Comparison tab, Plotly (`components/charts.py::average_bar_chart`), data from `scheduler.metrics.average_chart_data`.
+  The tab recalculates on every change of processes, example or quantum; with invalid data it shows guidance instead of a chart.
+- **Static site:** Comparison page, dependency-free SVG (`site/charts.js`), refreshed after every edit, quantum or example
+  change and after running the simulation.
+
+## Tests
+```bash
+python tests/test_scheduler.py      # hand-calculated cases + lecture values + independent tick-by-tick oracle
+node tests/test_site_scheduler.js   # the same hand-calculated cases for the static site (site/scheduler.js)
+python tests/cross_check_js.py      # Python and JavaScript engines must agree on thousands of random schedules
+python tests/test_chart_data.py     # chart data = averages of each algorithm result (hand/independent recomputation)
+node tests/test_site_charts.js      # SVG chart builder: proportional bars, labels, escaping, empty values
+python tests/e2e_site_charts.py     # needs Playwright: drives the site and compares every bar with the Python engine
+```
+
 ## Verification status
-- Verified: the scheduling engine, using the unit tests above (lecture references, tie rules, idle, validation, CSV
-  parsing, and 300 randomized inputs per algorithm for timeline invariants).
-- Not verified in the build environment: the Streamlit/Plotly UI could not be launched there, so layout, charts and
-  the logo have not been visually checked. Run the app and look through every tab before submitting.
+- Verified by running the tests above: the Python and JavaScript scheduling engines, validation, and the static site's
+  main flows in a real browser (Chromium).
+- Not verified in the review environment: the Streamlit UI (Streamlit could not be installed there). Run
+  `streamlit run app.py` and look through every tab before submitting.

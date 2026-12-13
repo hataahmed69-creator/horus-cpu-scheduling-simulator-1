@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./scheduler.js" defer></script>
+  <script src="./charts.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -111,10 +113,13 @@
       <div class="section-head page-head"><span class="eyebrow">مقارنة الأداء</span><h1>أي خوارزمية تنتظر أقل؟</h1><p>قارن نتائج الخوارزميات على مجموعة العمليات الحالية.</p></div>
       <div class="compare-toolbar panel"><div><strong>نفس العمليات، نتائج مختلفة</strong><small>يتم استخدام البيانات الموجودة في صفحة المحاكي.</small></div><button class="btn primary" data-go="simulator">تعديل العمليات <span>←</span></button></div>
       <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">↔</span><h2>ملخص المقارنة</h2></div><button id="compare-btn" class="text-btn">⟳ تحديث المقارنة</button></div>
+        <p id="compare-note" class="subtle" role="status"></p>
         <div class="table-scroll"><table class="compare-table"><thead><tr><th>الخوارزمية</th><th>متوسط WT</th><th>متوسط TAT</th><th>Utilization</th><th>Throughput</th></tr></thead><tbody id="compare-rows"><tr><td colspan="5" class="empty-row">اضغط «تحديث المقارنة» لعرض النتائج.</td></tr></tbody></table></div>
       </div>
-      <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">▤</span><h2>مقارنة متوسط WT</h2></div><span class="subtle">الأقصر أفضل</span></div><div id="compare-bars" class="compare-bars"><p class="empty-row">ستظهر مقارنة مرئية بعد التحديث.</p></div></div>
-      <footer class="footer"><span>كل خوارزمية تعمل على نسخة من البيانات نفسها</span><span>Priority الافتراضية: 0 إذا لم تُدخل قيمة</span></footer>
+      <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">▤</span><h2>مقارنة متوسط WT</h2></div><span class="subtle">الأقل أفضل · وحدات زمنية</span></div><div id="chart-wt" class="chart-box"><p class="empty-row">ستظهر الرسوم عند وجود بيانات صالحة.</p></div></div>
+      <div class="panel compare-panel"><div class="panel-title"><div><span class="step-no">▥</span><h2>مقارنة متوسط TAT</h2></div><span class="subtle">الأقل أفضل · وحدات زمنية</span></div><div id="chart-tat" class="chart-box"><p class="empty-row">ستظهر الرسوم عند وجود بيانات صالحة.</p></div></div>
+      <p class="chart-note">العمود الأخضر هو الأقل قيمة. <span dir="ltr">TAT = CT − AT</span> · <span dir="ltr">WT = TAT − BT</span> · المتوسط = المجموع ÷ عدد العمليات.</p>
+      <footer class="footer"><span>كل خوارزمية تعمل على نسخة من البيانات نفسها</span><span>Priority اختيارية، وتُطلب فقط عند اختيار خوارزمية أولوية</span></footer>
     </section>
 
     <section class="page" id="page-guide">

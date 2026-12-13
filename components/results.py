@@ -7,7 +7,8 @@ import streamlit as st
 from scheduler import ScheduleResult
 from scheduler.presets import PRACTICE_PRESETS, get_reference, review_against_reference
 
-from . import markup
+from . import charts, markup
+from .compat import stretch
 from .styles import section
 
 
@@ -91,6 +92,14 @@ def render_comparison(results: Dict[str, ScheduleResult], skipped: Dict[str, str
 
     section("المقارنة", "ملخص الخوارزميات")
     st.markdown(markup.comparison_table_html(results), unsafe_allow_html=True)
+    for metric, eyebrow in (("WT", "مقارنة الانتظار"), ("TAT", "مقارنة الدوران")):
+        section(eyebrow, charts.METRIC_TITLES[metric])
+        st.plotly_chart(charts.average_bar_chart(results, metric), config={"displaylogo": False, "responsive": True},
+                        **stretch(st.plotly_chart))
+    st.markdown('<p class="nx-caption">العمود الأخضر هو الأقل قيمة (الأفضل). كل الخوارزميات تعمل على العمليات '
+                'نفسها، وتظهر قيمة الكوانتم بجانب اسم Round Robin. '
+                '<span class="ltr">TAT = CT − AT</span> · <span class="ltr">WT = TAT − BT</span> · '
+                'المتوسط = المجموع ÷ عدد العمليات.</p>', unsafe_allow_html=True)
     section("المقارنة الزمنية", "مخططات جانت على نفس المقياس")
     st.markdown(markup.gantt_html([(result.label, result) for result in results.values()]),
                 unsafe_allow_html=True)

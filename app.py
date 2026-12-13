@@ -13,8 +13,8 @@ from components.guide import render_guide  # noqa: E402
 from components.header import render_header  # noqa: E402
 from components.i18n import split_errors  # noqa: E402
 from components.styles import inject_css, section  # noqa: E402
-from scheduler import ALGORITHMS, PRIORITY_ALGOS, simulate  # noqa: E402
-from scheduler.validation import has_all_priorities, validate_processes  # noqa: E402
+from scheduler import compare_all, simulate  # noqa: E402
+from scheduler.validation import validate_processes  # noqa: E402
 
 
 def signature(procs, algo=None, quantum=None):
@@ -93,46 +93,21 @@ with tab_cmp:
     base_errors = parse_errors or validate_processes(procs)
     show_errors(base_errors)
     st.markdown(
-        '<p class="nx-caption">تُقارن كل الخوارزميات الممكنة حسب المدخلات. '
-        f'تستخدم Round Robin كوانتم مقداره {quantum} من تبويب المحاكاة.</p>',
+        '<p class="nx-caption">تُقارن كل الخوارزميات الممكنة على نفس العمليات، وتتحدث الرسوم تلقائيًا عند تغيير '
+        f'العمليات أو المثال أو الكوانتم. تستخدم Round Robin كوانتم مقداره {quantum}.</p>',
         unsafe_allow_html=True,
     )
-    compare_clicked = st.button(
-        "قارن الخوارزميات المتاحة",
-        type="primary",
-        disabled=bool(base_errors) or quantum < 1,
-    )
-    if compare_clicked:
-        runnable, skipped = {}, {}
-        for key, name in ALGORITHMS.items():
-            if key in PRIORITY_ALGOS and not has_all_priorities(procs):
-                skipped[name] = "الأولويات غير مكتملة"
-                continue
-            runnable[key] = simulate(procs, key, quantum)
-        st.session_state.compare = {
-            "results": runnable,
-            "skipped": skipped,
-            "quantum": quantum,
-            "sig": signature(procs, "RR", quantum),
-        }
-
-    comparison = st.session_state.compare
-    current_cmp_sig = signature(procs, "RR", quantum)
-    if comparison and comparison["sig"] == current_cmp_sig:
-        results.render_comparison(comparison["results"], comparison["skipped"], comparison["quantum"])
-    elif comparison:
-        st.markdown(
-            markup.note("warn", "تغيّرت المدخلات أو الكوانتم بعد آخر مقارنة. أعد المقارنة لتحديث النتائج."),
-            unsafe_allow_html=True,
-        )
-    else:
+    if base_errors or quantum < 1:
         st.markdown(
             markup.empty_state(
-                title="المقارنة جاهزة",
-                text="اضغط زر المقارنة لعرض أزمنة الانتظار والدوران ومخططات جانت للخوارزميات المتاحة."
+                title="لا توجد بيانات صالحة بعد",
+                text="صحّح المدخلات في تبويب المحاكاة (عمليات صحيحة وكوانتم لا يقل عن 1) لتظهر رسوم المقارنة.",
             ),
             unsafe_allow_html=True,
         )
+    else:
+        comparison_results, skipped = compare_all(procs, quantum)   # always fresh, same processes for all
+        results.render_comparison(comparison_results, skipped, quantum)
 
 with tab_guide:
     render_guide()
