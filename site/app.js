@@ -79,6 +79,7 @@
   $('#reset-btn').addEventListener('click',()=>{const key=$('#preset-select').value;renderInputs(cloneRows(presets[key]||presets.B));showError('');});
   $('#algorithm').addEventListener('change',e=>{syncPriorityColumn();$('#quantum-wrap').classList.toggle('hidden',e.target.value!=='RR');$('#algo-hint').textContent=hints[e.target.value];});
   $('#run-btn').addEventListener('click',run);$('#download-csv').addEventListener('click',downloadCsv);$('#compare-btn').addEventListener('click',compareAll);
+  $('.brand').addEventListener('click',e=>{e.preventDefault();navigate('home');});
   $$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
   ['input','change'].forEach(ev=>{$('#process-rows').addEventListener(ev,scheduleRefresh);$('#quantum').addEventListener(ev,scheduleRefresh);});
   ['#preset-select','#add-process','#reset-btn'].forEach(sel=>$(sel).addEventListener(sel==='#preset-select'?'change':'click',scheduleRefresh));
